@@ -35,6 +35,7 @@
         <h1>Fuzzing C/C++ with AFL++</h1>
         <p class="muted">What I learned about coverage-guided fuzzing with AFL++ while studying how to fuzz C/C++ projects</p>
         <div class="entry-meta">
+          <time>Nov 2026</time>
           <span class="status status-done">concluded</span>
           <div class="tags-inline">
             <span class="tag">fuzzing</span>
@@ -371,6 +372,51 @@ screen -dmS fuzz-s2   -- afl-fuzz -S s2 -p rare -i seeds -o out ./target_fast @@
           The goal is mruby's setup: targeted harnesses, continuous fuzzing, proper triage.
           Not perfection, just a system that keeps catching memory bugs.
         </p>
+        <p>
+          My post covers the theory and the overall process. For the hands-on details I
+          skipped, the SRLabs
+          <a href="https://srlabs.de/blog?topic=fuzzing" target="_blank" rel="noopener">"Fuzzing Made Easy"</a>
+          series picks up where I stop. Written by Marc Heuse (AFL++ lead developer).
+          Three I'd come back to:
+        </p>
+        <ul>
+          <li><a href="https://srlabs.de/blog/unlocking-secrets-effective-fuzzing-harness" target="_blank" rel="noopener">#2 Effective harnesses</a>:
+            anti-patterns I didn't cover (don't reuse input bytes, don't keep state, don't multiplex formats),
+            <code>FuzzedDataProvider</code> for structured input, invariant assertions to catch logic bugs.</li>
+          <li><a href="https://srlabs.de/blog/decide-what-to-fuzz" target="_blank" rel="noopener">#5 What to fuzz</a>:
+            a full methodology for picking targets in a large codebase (trust model, attack surface mapping,
+            tracing to dangerous sinks). Uses <a href="https://github.com/Mbed-TLS/mbedtls" target="_blank" rel="noopener">Mbed TLS</a> as a worked example.</li>
+          <li><a href="https://srlabs.de/blog/coverage-analysis" target="_blank" rel="noopener">#8 Coverage analysis</a>:
+            what to do when the fuzzer plateaus. LLVM source-based coverage, gap categorization,
+            unlocking blocked code paths.</li>
+        </ul>
+        <p>
+          Their <a href="https://srlabs.de/blog/advanced-fuzzing-unmasks-elusive-vulnerabilities" target="_blank" rel="noopener">WebP deep-dive</a>
+          is also worth reading for the opposite reason: 16 parallel AFL++ instances with
+          every technique available, and the bug still wasn't found. Honest about what fuzzing can't do.
+        </p>
+        <p>
+          On the exploitation side,
+          <a href="https://www.zellic.io/blog/pwning-v8ctf" target="_blank" rel="noopener">Zellic's V8CTF writeup</a>
+          shows the full chain: fuzz V8, find a type confusion in <a href="https://v8.dev/docs/turbofan" target="_blank" rel="noopener">TurboFan</a>, exploit it
+          to arbitrary read/write, win the CTF. Different target (a JIT compiler, not a C library),
+          but it's the clearest example I've seen of what happens after the crash.
+        </p>
+
+        <p>
+          <strong>A note on AI-assisted fuzzing.</strong> Everything in this post is the
+          traditional approach: I write the harnesses, I pick the targets, the fuzzer
+          mutates inputs. But there's a separate line of work where LLMs do more of the
+          heavy lifting. Google's
+          <a href="https://googleprojectzero.blogspot.com/2024/10/from-naptime-to-big-sleep.html" target="_blank" rel="noopener">Big Sleep</a>
+          found the first real 0-day using an LLM agent.
+          <a href="https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html" target="_blank" rel="noopener">OSS-Fuzz-Gen</a>
+          uses LLMs to write fuzz targets and has already improved coverage across hundreds of projects.
+          DARPA's <a href="https://aicyberchallenge.com/" target="_blank" rel="noopener">AIxCC</a>
+          pushed teams to build autonomous systems that find and patch vulnerabilities.
+          These are different from the approach here (they let the AI drive, not just mutate),
+          but the results are real and worth following.
+        </p>
 
         <h2>References</h2>
 
@@ -406,7 +452,6 @@ screen -dmS fuzz-s2   -- afl-fuzz -S s2 -p rare -i seeds -o out ./target_fast @@
           <li><a href="https://srlabs.de/blog" target="_blank" rel="noopener">SRLabs</a>,
             especially <a href="https://srlabs.de/blog/advanced-fuzzing-unmasks-elusive-vulnerabilities" target="_blank" rel="noopener">the WebP deep-dive</a></li>
           <li><a href="https://www.zellic.io/blog" target="_blank" rel="noopener">Zellic</a></li>
-          <li><a href="https://qriousec.github.io/" target="_blank" rel="noopener">qriousec</a></li>
         </ul>
 
       </div>

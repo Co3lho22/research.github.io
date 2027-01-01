@@ -145,6 +145,11 @@ h2::before {
   flex-wrap: wrap;
 }
 
+.entry-meta time {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
 .entry-content {
   border-top: 1px solid var(--border);
   padding-top: 1.5rem;

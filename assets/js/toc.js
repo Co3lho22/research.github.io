@@ -5,7 +5,8 @@
   const content = document.querySelector('.entry-content');
   if (!content) return;
 
-  const headings = Array.from(content.querySelectorAll('h2, h3'));
+  const tocLevel = content.dataset.tocLevel || 'h2, h3';
+  const headings = Array.from(content.querySelectorAll(tocLevel));
   if (headings.length < 3) return;
 
   function slugify(text) {
